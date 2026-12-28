@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bolillero Pro</title>
+</head>
+<body style="margin:0;background:#05080f">
+  <div id="btApp" style="font-family:system-ui,-apple-system,sans-serif;background:#070b14;color:#f8fafc;border-radius:26px;padding:18px;max-width:430px;margin:12px auto;box-shadow:0 24px 60px rgba(0,0,0,.65);border:1px solid rgba(251,191,36,.25);position:relative;overflow:hidden;transition:background .35s ease">
+    <div id="btBgPattern" style="pointer-events:none;position:absolute;inset:0;z-index:0;opacity:.9;transition:background .35s ease"></div>
+    <div id="btConfetti" style="pointer-events:none;position:absolute;inset:0;z-index:20"></div>
+
+    <div style="position:relative;z-index:2">
+      <div style="text-align:center;margin-bottom:10px">
+        <div style="font-size:24px;font-weight:900;letter-spacing:1px;background:linear-gradient(180deg,#fef08a,#f59e0b 60%,#b45309);-webkit-background-clip:text;-webkit-text-fill-color:transparent">BOLILLERO PRO</div>
+        <div style="display:flex;justify-content:center;gap:8px;align-items:center;margin-top:4px;font-size:12px;color:#cbd5e1">
+          <span>Rifas &amp; Sorteos</span>
+          <span id="btGoalBadge" style="background:rgba(34,197,94,.18);color:#4ade80;border:1px solid rgba(74,222,128,.4);padding:2px 9px;border-radius:999px;font-weight:700">Meta: 3</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:6px;align-items:center;background:rgba(15,23,42,.85);padding:8px;border-radius:16px;border:1px solid rgba(148,163,184,.18);margin-bottom:8px">
+        <select id="btPreset" style="flex:1.2;padding:8px;border-radius:10px;border:0;background:#1e293b;color:#fff;font-weight:700">
+          <option value="100">0–100</option>
+          <option value="200">0–200</option>
+          <option value="custom">Personalizado</option>
+        </select>
+        <input id="btMax" type="number" min="1" max="9999" value="100" title="Máximo" style="width:74px;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#090d16;color:#fbbf24;font-weight:800;text-align:center">
+        <label style="font-size:11px;color:#94a3b8;display:flex;align-items:center;gap:4px">
+          Rep.
+          <select id="btGoal" style="padding:8px 6px;border-radius:10px;border:0;background:#1e293b;color:#4ade80;font-weight:800">
+            <option value="2">2x</option>
+            <option value="3" selected>3x</option>
+            <option value="4">4x</option>
+            <option value="5">5x</option>
+            <option value="custom">Otro</option>
+          </select>
+        </label>
+        <input id="btGoalCustom" type="number" min="1" max="50" value="3" style="display:none;width:48px;padding:8px 4px;border-radius:10px;border:1px solid #4ade80;background:#090d16;color:#4ade80;font-weight:800;text-align:center">
+        <button id="btMute" type="button" style="padding:8px 10px;border-radius:10px;border:0;background:#1e293b;color:#fff;cursor:pointer">🔊</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(15,23,42,.72);padding:7px;border-radius:14px;border:1px solid rgba(148,163,184,.14);margin-bottom:6px;font-size:12px">
+        <select id="btBallStyle" title="Estilo de bolilla" style="padding:8px;border-radius:9px;border:0;background:#1e293b;color:#fde68a;font-weight:700">
+          <option value="simple" selected>Bolilla: Simple</option>
+          <option value="stripes">Bolilla: Rayas</option>
+          <option value="rings">Bolilla: Anillos</option>
+          <option value="dots">Bolilla: Puntos</option>
+        </select>
+        <select id="btBgStyle" title="Fondo" style="padding:8px;border-radius:9px;border:0;background:#1e293b;color:#7dd3fc;font-weight:700">
+          <option value="grid" selected>Fondo: Grilla</option>
+          <option value="diagonals">Fondo: Rayas</option>
+          <option value="radar">Fondo: Ondas</option>
+          <option value="constellation">Fondo: Puntos</option>
+        </select>
+      </div>
+
+      <div style="background:rgba(15,23,42,.72);padding:7px;border-radius:14px;border:1px solid rgba(148,163,184,.14);margin-bottom:10px;font-size:12px">
+        <select id="btSoundStyle" title="Sonido del bolillero" style="width:100%;padding:8px;border-radius:9px;border:0;background:#1e293b;color:#86efac;font-weight:700">
+          <option value="roulette" selected>Sonido: Ruleta (nuevo)</option>
+          <option value="wood">Sonido: Madera</option>
+          <option value="acrylic">Sonido: Acrílico</option>
+          <option value="classic">Sonido: Clásico</option>
+          <option value="retro">Sonido: Arcade</option>
+          <option value="voiceOnly">Sonido: Solo voz</option>
+        </select>
+      </div>
+
+      <div id="btBanner" style="display:none;background:linear-gradient(90deg,#15803d,#22c55e);color:#fff;padding:10px 12px;border-radius:14px;text-align:center;font-weight:900;margin-bottom:10px;box-shadow:0 6px 20px rgba(34,197,94,.35)"></div>
+
+      <div style="position:relative;width:236px;height:224px;margin:4px auto 10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end">
+        <div style="position:absolute;top:2px;width:198px;height:198px;border-radius:50%;background:conic-gradient(from 140deg,rgba(254,240,138,.55),rgba(148,163,184,.18),rgba(251,191,36,.45),rgba(30,41,59,.4),rgba(254,240,138,.55));padding:4px;box-shadow:0 18px 36px rgba(0,0,0,.6)">
+          <div id="btDome" style="position:relative;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 32% 20%,rgba(255,255,255,.22),rgba(15,23,42,.35) 58%,rgba(2,6,23,.82));box-shadow:inset 0 0 34px rgba(255,255,255,.14),inset 0 -18px 28px rgba(0,0,0,.65);overflow:hidden">
+            <div style="pointer-events:none;position:absolute;top:8%;left:14%;width:72%;height:34%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0));transform:rotate(-12deg);z-index:5"></div>
+            <div id="btOrbit" style="position:absolute;inset:0">
+              <span class="bt-bg-ball" style="position:absolute;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;overflow:hidden;box-shadow:inset -2px -3px 5px rgba(0,0,0,.35)"></span>
+              <span class="bt-bg-ball" style="position:absolute;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;overflow:hidden;box-shadow:inset -2px -3px 5px rgba(0,0,0,.35)"></span>
+              <span class="bt-bg-ball" style="position:absolute;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;overflow:hidden;box-shadow:inset -2px -3px 5px rgba(0,0,0,.35)"></span>
+              <span class="bt-bg-ball" style="position:absolute;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;overflow:hidden;box-shadow:inset -2px -3px 5px rgba(0,0,0,.35)"></span>
+              <span class="bt-bg-ball" style="position:absolute;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;overflow:hidden;box-shadow:inset -2px -3px 5px rgba(0,0,0,.35)"></span>
+            </div>
+          </div>
+        </div>
+
+        <div id="btPedestal" style="position:relative;z-index:3;width:140px;height:14px;border-radius:999px;background:linear-gradient(180deg,#334155,#0f172a);box-shadow:0 10px 20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.2);border:1px solid rgba(251,191,36,.35)"></div>
+
+        <div id="btBall" style="position:absolute;top:40px;z-index:4;width:118px;height:118px;border-radius:50%;color:#0f172a;display:grid;place-items:center;font-size:44px;font-weight:900;box-shadow:0 18px 34px rgba(0,0,0,.68),inset 0 -8px 16px rgba(0,0,0,.38),inset 0 4px 10px rgba(255,255,255,.45);transition:transform .2s,background .25s;overflow:hidden">—</div>
+      </div>
+
+      <div id="btPips" style="display:flex;justify-content:center;align-items:center;gap:6px;margin-bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(15,23,42,.85);border:1px solid rgba(251,191,36,.25);width:fit-content;margin-left:auto;margin-right:auto;font-size:12px;font-weight:800;color:#e2e8f0"></div>
+
+      <button id="btDraw" type="button" style="width:100%;padding:15px;border:0;border-radius:16px;background:linear-gradient(180deg,#fde047,#f59e0b 55%,#b45309);color:#0f172a;font-weight:900;font-size:18px;letter-spacing:.5px;cursor:pointer;box-shadow:0 10px 24px rgba(245,158,11,.35);border-top:1px solid rgba(255,255,255,.55)">★ SACAR BOLILLA</button>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button id="btUndo" type="button" style="flex:1;padding:11px;border:0;border-radius:13px;background:linear-gradient(180deg,#4f46e5,#312e81);color:#fff;font-weight:800;cursor:pointer">↩ Deshacer</button>
+        <button id="btReset" type="button" style="flex:1;padding:11px;border:0;border-radius:13px;background:linear-gradient(180deg,#dc2626,#7f1d1d);color:#fff;font-weight:800;cursor:pointer">↻ Reiniciar</button>
+      </div>
+
+      <div style="margin-top:14px;background:rgba(9,13,22,.85);border:1px solid rgba(148,163,184,.15);border-radius:16px;padding:10px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-bottom:8px">
+          <strong style="color:#e2e8f0">Historial del sorteo</strong>
+          <span id="btCount">0 bolillas</span>
+        </div>
+        <div id="btHist" style="display:flex;flex-wrap:wrap;gap:6px;max-height:110px;overflow:auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+  @keyframes btShake {
+    0%,100% { transform: translateX(0) rotate(0); }
+    25% { transform: translateX(-5px) rotate(-2deg); }
+    75% { transform: translateX(5px) rotate(2deg); }
+  }
+  .bt-dome-shake { animation: btShake .22s linear 4; }
+  </style>
+
+  <script>
+  (()=>{
+    const bgPat=btBgPattern,p=btPreset,m=btMax,goalSel=btGoal,goalCustom=btGoalCustom,goalBadge=btGoalBadge,
+          b=btBall,ped=btPedestal,orbit=btOrbit,dome=btDome,d=btDraw,u=btUndo,r=btReset,
+          h=btHist,bn=btBanner,muteBtn=btMute,pips=btPips,cntEl=btCount,confEl=btConfetti,
+          ballStyleSel=btBallStyle,bgStyleSel=btBgStyle,soundStyleSel=btSoundStyle;
+    const bgBalls=[...orbit.querySelectorAll('.bt-bg-ball')];
+
+    const ballPatterns={
+      simple:{bg:'radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),transparent 42%),radial-gradient(circle at 32% 26%,#fef9c3,#f59e0b 58%,#92400e)',fg:'#0f172a',pedBorder:'rgba(251,191,36,.42)'},
+      stripes:{bg:'repeating-linear-gradient(-35deg,rgba(255,255,255,.22) 0 8px,rgba(15,23,42,.22) 8px 16px),radial-gradient(circle at 30% 25%,#fde047,#ea580c 72%,#7c2d12)',fg:'#0f172a',pedBorder:'rgba(251,146,60,.45)'},
+      rings:{bg:'repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.24) 0 6px,transparent 6px 14px),radial-gradient(circle at 30% 25%,#67e8f9,#0284c7 70%,#0f172a)',fg:'#042f2e',pedBorder:'rgba(56,189,248,.45)'},
+      dots:{bg:'radial-gradient(rgba(15,23,42,.38) 22%,transparent 24%),radial-gradient(circle at 30% 25%,#bbf7d0,#16a34a 70%,#064e3b)',fg:'#052e16',pedBorder:'rgba(74,222,128,.45)'}
+    };
+
+    const bgPatterns={
+      grid:'radial-gradient(circle at 50% 0%,rgba(251,191,36,.16),transparent 62%),linear-gradient(rgba(148,163,184,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.12) 1px,transparent 1px)',
+      diagonals:'radial-gradient(circle at 20% 10%,rgba(56,189,248,.16),transparent 55%),repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 2px,transparent 2px 14px)',
+      radar:'repeating-radial-gradient(circle at 50% 42%,rgba(251,191,36,.14) 0 2px,transparent 2px 26px),radial-gradient(circle at 50% 42%,#1e293b,#060911 78%)',
+      constellation:'radial-gradient(rgba(254,240,138,.28) 1.5px,transparent 1.5px),radial-gradient(rgba(125,211,252,.2) 1.5px,transparent 1.5px),radial-gradient(circle at 50% 0%,#111827,#05080f 80%)'
+    };
+
+    const bgPatternSizes={grid:'100% 100%, 22px 22px, 22px 22px',diagonals:'100% 100%, 20px 20px',radar:'100% 100%, 100% 100%',constellation:'28px 28px, 44px 44px, 100% 100%'};
+
+    const bgBallSkins=[
+      ['radial-gradient(circle at 30% 25%,#fef9c3,#f59e0b 65%,#92400e)','#0f172a'],
+      ['repeating-linear-gradient(-35deg,rgba(255,255,255,.28) 0 4px,rgba(15,23,42,.22) 4px 8px),radial-gradient(circle at 30% 25%,#fde047,#ea580c)','#0f172a'],
+      ['repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.26) 0 3px,transparent 3px 7px),radial-gradient(circle at 30% 25%,#67e8f9,#0284c7)','#042f2e'],
+      ['radial-gradient(rgba(15,23,42,.35) 22%,transparent 24%),radial-gradient(circle at 30% 25%,#bbf7d0,#16a34a)','#052e16']
+    ];
+
+    const simBalls=bgBalls.map((el,i)=>({
+      el,
+      x:35+i*32,
+      y:30+(i%2)*68,
+      vx:(i%2===0?1:-1)*(1.2+i*0.32),
+      vy:(i%3===0?-1:1)*(1.05+i*0.28),
+      r:14
+    }));
+
+    let c={},o=[],w=null,soundOn=true,busy=false,speedBoost=1,audioCtx=null,sfxGain=null;
+
+    const getCtx=()=>{
+      if(!audioCtx){
+        audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+        sfxGain=audioCtx.createGain();
+        sfxGain.gain.value=1.4;
+        sfxGain.connect(audioCtx.destination);
+      }
+      if(audioCtx.state==='suspended') audioCtx.resume().catch(()=>{});
+      return audioCtx;
+    };
+
+    const getMax=()=>Math.max(1,+m.value||100);
+    const getGoal=()=>{const v=goalSel.value==='custom'?+goalCustom.value:+goalSel.value;return Math.max(1,Math.min(50,v||3));};
+    const rnd=max=>{const a=new Uint32Array(1),lim=Math.floor(0xffffffff/(max+1))*(max+1);let x;do{crypto.getRandomValues(a);x=a[0];}while(x>=lim);return x%(max+1);};
+
+    const applyPatterns=()=>{
+      const bgKey=bgStyleSel.value||'grid';
+      bgPat.style.background=bgPatterns[bgKey]||bgPatterns.grid;
+      bgPat.style.backgroundSize=bgPatternSizes[bgKey]||bgPatternSizes.grid;
+      bgPat.style.backgroundPosition='0 0, 0 0, 0 0';
+      const btKey=ballStyleSel.value||'simple', bt=ballPatterns[btKey]||ballPatterns.simple;
+      ped.style.borderColor=w!==null?'rgba(74,222,128,.6)':bt.pedBorder;
+      if(w===null){b.style.background=bt.bg;b.style.backgroundSize=btKey==='dots'?'14px 14px, cover':'cover';b.style.color=bt.fg;}
+    };
+
+    const randomizeBgBalls=()=>{
+      const maxVal=getMax(), btKey=ballStyleSel.value||'simple';
+      const skin=btKey==='stripes'?bgBallSkins[1]:btKey==='rings'?bgBallSkins[2]:btKey==='dots'?bgBallSkins[3]:bgBallSkins[0];
+      simBalls.forEach(s=>{
+        s.el.textContent=rnd(maxVal);
+        s.el.style.background=skin[0];
+        s.el.style.backgroundSize=btKey==='dots'?'8px 8px, cover':'cover';
+        s.el.style.color=skin[1];
+      });
+    };
+
+    function stepBalls(){
+      const size=190, center=size/2, maxR=center-20;
+      simBalls.forEach(s=>{
+        s.x+=s.vx*speedBoost;
+        s.y+=s.vy*speedBoost;
+        const dx=s.x-center, dy=s.y-center, dist=Math.hypot(dx,dy)||1;
+        if(dist>maxR){
+          const nx=dx/dist, ny=dy/dist;
+          s.x=center+nx*maxR; s.y=center+ny*maxR;
+          const dot=s.vx*nx+s.vy*ny;
+          s.vx-=2*dot*nx; s.vy-=2*dot*ny;
+        }
+        s.el.style.transform=`translate(${s.x-s.r}px,${s.y-s.r}px)`;
+      });
+      requestAnimationFrame(stepBalls);
+    }
+
+    function woodKnock(ctx, t, freq, amp){
+      const osc=ctx.createOscillator(), over=ctx.createOscillator(), g=ctx.createGain(), lp=ctx.createBiquadFilter();
+      osc.type='sine'; osc.frequency.setValueAtTime(freq,t); osc.frequency.exponentialRampToValueAtTime(freq*0.48,t+0.085);
+      over.type='triangle'; over.frequency.setValueAtTime(freq*2.15,t); over.frequency.exponentialRampToValueAtTime(freq*1.2,t+0.03);
+      lp.type='lowpass'; lp.frequency.setValueAtTime(1100,t);
+      g.gain.setValueAtTime(0.001,t); g.gain.linearRampToValueAtTime(amp,t+0.006); g.gain.exponentialRampToValueAtTime(0.0008,t+0.11);
+      osc.connect(lp); over.connect(lp); lp.connect(g); g.connect(sfxGain);
+      osc.start(t); over.start(t); osc.stop(t+0.12); over.stop(t+0.04);
+    }
+
+    function playRattle(){
+      if(!soundOn) return;
+      const mode=soundStyleSel.value;
+      if(mode==='voiceOnly') return;
+      try{
+        const ctx=getCtx();
+        const now=ctx.currentTime;
+
+        if(mode==='roulette'){
+          let t=now;
+          for(let i=0;i<18;i++){
+            const osc=ctx.createOscillator(), g=ctx.createGain();
+            osc.type='sine';
+            const freq=920+((i%2)*140);
+            osc.frequency.setValueAtTime(freq,t);
+            osc.frequency.exponentialRampToValueAtTime(320,t+0.025);
+            g.gain.setValueAtTime(0.07*(1-i/26),t);
+            g.gain.exponentialRampToValueAtTime(0.0008,t+0.03);
+            osc.connect(g); g.connect(sfxGain);
+            osc.start(t); osc.stop(t+0.035);
+            t+=0.025+Math.pow(i/18,1.9)*0.075;
+          }
+          return;
+        }
+
+        if(mode==='wood'){
+          [0,0.08,0.15,0.24,0.32,0.42,0.51,0.61,0.72,0.84].forEach((dt,i)=>{
+            woodKnock(ctx,now+dt,175+(i%3)*34+Math.random()*22,0.19*(1-i*0.055));
+          });
+          woodKnock(ctx,now+0.98,132,0.26);
+          return;
+        }
+
+        if(mode==='acrylic'){
+          const buf=ctx.createBuffer(1,ctx.sampleRate*1.05,ctx.sampleRate);
+          const data=buf.getChannelData(0);
+          for(let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*Math.exp(-i/(ctx.sampleRate*0.55));
+          const noise=ctx.createBufferSource(), bp=ctx.createBiquadFilter(), nGain=ctx.createGain();
+          noise.buffer=buf; bp.type='bandpass'; bp.frequency.setValueAtTime(1400,now); bp.Q.value=1.8;
+          nGain.gain.setValueAtTime(0.14,now); nGain.gain.exponentialRampToValueAtTime(0.002,now+1.0);
+          noise.connect(bp); bp.connect(nGain); nGain.connect(sfxGain); noise.start(now);
+          return;
+        }
+
+        if(mode==='retro'){
+          for(let i=0;i<10;i++){
+            const t=now+i*0.085, osc=ctx.createOscillator(), g=ctx.createGain();
+            osc.type='square'; osc.frequency.setValueAtTime(300+(i%4)*130,t);
+            g.gain.setValueAtTime(0.04,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.06);
+            osc.connect(g); g.connect(sfxGain); osc.start(t); osc.stop(t+0.065);
+          }
+          return;
+        }
+
+        for(let i=0;i<9;i++){
+          const t=now+i*0.09, osc=ctx.createOscillator(), g=ctx.createGain();
+          osc.type='triangle'; osc.frequency.value=260+(i%3)*120;
+          g.gain.setValueAtTime(0.08,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.06);
+          osc.connect(g); g.connect(sfxGain); osc.start(t); osc.stop(t+0.065);
+        }
+      }catch{}
+    }
+
+    function playWin(){
+      if(!soundOn) return;
+      try{
+        const ctx=getCtx();
+        const now=ctx.currentTime;
+        [440,554.37,659.25,880].forEach((freq,i)=>{
+          const osc=ctx.createOscillator(), g=ctx.createGain(), lp=ctx.createBiquadFilter();
+          osc.type='sine'; osc.frequency.setValueAtTime(freq,now+i*0.075);
+          lp.type='lowpass'; lp.frequency.setValueAtTime(2400,now+i*0.075);
+          g.gain.setValueAtTime(0.001,now+i*0.075); g.gain.linearRampToValueAtTime(0.11,now+i*0.075+0.015);
+          g.gain.exponentialRampToValueAtTime(0.0008,now+i*0.075+0.36);
+          osc.connect(lp); lp.connect(g); g.connect(sfxGain);
+          osc.start(now+i*0.075); osc.stop(now+i*0.075+0.38);
+        });
+      }catch{}
+    }
+
+    function speak(text){
+      if(!soundOn||!('speechSynthesis' in window)) return;
+      try{window.speechSynthesis.cancel();const utt=new SpeechSynthesisUtterance(text);utt.lang='es-AR';utt.rate=1.02;window.speechSynthesis.speak(utt);}catch{}
+    }
+
+    function confetti(){
+      confEl.innerHTML='';
+      const colors=['#fbbf24','#22c55e','#38bdf8','#e2e8f0','#f97316'];
+      for(let i=0;i<26;i++){
+        const dot=document.createElement('i');
+        dot.style.cssText=`position:absolute;top:-12px;left:${Math.random()*100}%;width:8px;height:14px;border-radius:3px;background:${colors[i%colors.length]};transform:rotate(${Math.random()*360}deg);transition:transform 1.4s ease-out,top 1.4s ease-out,opacity 1.4s`;
+        confEl.appendChild(dot);
+        requestAnimationFrame(()=>{dot.style.top='105%';dot.style.transform=`rotate(${Math.random()*720}deg)`;dot.style.opacity='0';});
+      }
+    }
+
+    const render=()=>{
+      const goal=getGoal(), btKey=ballStyleSel.value||'simple', bt=ballPatterns[btKey]||ballPatterns.simple;
+      goalBadge.textContent=`Meta: ${goal}`; cntEl.textContent=`${o.length} bolillas`; h.innerHTML='';
+      const last=o[o.length-1];
+      const orderedUnique=[...o].reverse().filter((n,idx,arr)=>arr.indexOf(n)===idx);
+      orderedUnique.forEach(n=>{
+        const nCount=c[n]||0, isWin=n===w, isLast=n===last, el=document.createElement('span');
+        el.textContent=`${n} (${nCount}/${goal})`;
+        el.style.cssText=`padding:5px 9px;border-radius:999px;font-size:12px;font-weight:800;background:${isWin?'#16a34a':isLast?'#b45309':'#1e293b'};color:${isWin||isLast?'#fff':'#e2e8f0'};border:1px solid ${isWin?'#4ade80':isLast?'#fbbf24':'#334155'}`;
+        h.appendChild(el);
+      });
+      const lastCount=last!==undefined?(c[last]||0):0;
+      pips.innerHTML='';
+      for(let i=0;i<goal;i++){
+        const dot=document.createElement('span'), filled=last!==undefined&&i<lastCount;
+        dot.style.cssText=`width:11px;height:11px;border-radius:50%;background:${w!==null?'#22c55e':filled?'#fbbf24':'#334155'};box-shadow:${filled?'0 0 8px rgba(251,191,36,.7)':'none'}`;
+        pips.appendChild(dot);
+      }
+      const lbl=document.createElement('span'); lbl.textContent=last!==undefined?`${last}: ${lastCount}/${goal}`:`0/${goal}`; pips.appendChild(lbl);
+      if(w!==null){
+        bn.style.display='block'; bn.textContent=`🏆 ¡Ganó el ${w} (${goal} repeticiones)!`;
+        b.style.background='radial-gradient(circle at 32% 26%,#bbf7d0,#16a34a 60%,#14532d)'; b.style.backgroundSize='cover'; b.style.color='#fff';
+        ped.style.borderColor='rgba(74,222,128,.65)'; d.disabled=true;
+      }else{
+        bn.style.display='none'; b.style.background=bt.bg; b.style.backgroundSize=btKey==='dots'?'14px 14px, cover':'cover'; b.style.color=bt.fg;
+        ped.style.borderColor=bt.pedBorder; d.disabled=false;
+      }
+    };
+
+    const reset=()=>{c={};o=[];w=null;b.textContent='—';confEl.innerHTML='';randomizeBgBalls();render();};
+    muteBtn.onclick=()=>{soundOn=!soundOn;muteBtn.textContent=soundOn?'🔊':'🔇';};
+    p.onchange=()=>{if(p.value!=='custom'){m.value=p.value;reset();}};
+    m.oninput=()=>{if(+m.value!==100&&+m.value!==200)p.value='custom';};
+    m.onchange=reset;
+    goalSel.onchange=()=>{goalCustom.style.display=goalSel.value==='custom'?'inline-block':'none';reset();};
+    goalCustom.onchange=reset;
+    ballStyleSel.onchange=()=>{applyPatterns();randomizeBgBalls();render();};
+    bgStyleSel.onchange=applyPatterns;
+    soundStyleSel.onchange=()=>playRattle();
+
+    d.onclick=()=>{
+      if(w!==null||busy) return;
+      busy=true; d.disabled=true; speedBoost=3.4;
+      dome.classList.remove('bt-dome-shake'); void dome.offsetWidth; dome.classList.add('bt-dome-shake');
+      playRattle();
+      const maxVal=getMax(), goal=getGoal(); let ticks=0;
+      const iv=setInterval(()=>{
+        b.textContent=rnd(maxVal); randomizeBgBalls();
+        if(++ticks>=10){
+          clearInterval(iv); speedBoost=1;
+          const n=rnd(maxVal); o.push(n); c[n]=(c[n]||0)+1; b.textContent=n; randomizeBgBalls();
+          b.style.transform='scale(1.14)'; setTimeout(()=>b.style.transform='scale(1)',180);
+          if(c[n]>=goal){w=n;confetti();playWin();}
+          render(); speak(w!==null?`Ganó el ${n}`:`${n}`); busy=false;
+        }
+      },95);
+    };
+
+    u.onclick=()=>{if(busy)return;const l=o.pop();if(l===undefined)return;c[l]=Math.max(0,(c[l]||1)-1);w=null;b.textContent=o.length?o[o.length-1]:'—';render();};
+    r.onclick=()=>{if(!busy)reset();};
+    applyPatterns(); randomizeBgBalls(); render(); stepBalls();
+  })();
+  </script>
+</body>
+</html>
